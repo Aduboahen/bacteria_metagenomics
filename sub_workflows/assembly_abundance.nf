@@ -18,7 +18,6 @@ workflow taxa_assign_assembly {
 	base_quality
 	read_length
 	hosts
-	KRAKEN2DB
 
 	main:
 	FASTCAT(fastq_ch)
