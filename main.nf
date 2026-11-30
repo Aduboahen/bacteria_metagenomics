@@ -7,12 +7,11 @@ include { create_contigs_catalogue } from './sub_workflows/contigs_catalogue'
 include { mapping_mags } from './sub_workflows/mapping'
 include { bin_classify } from './sub_workflows/bin_classify_amr'
 
-
 workflow {
 	log.info(
 		"""
-			Bacterial metagenome analysis pipeline for assembly, 
-			taxonomic classification of MAGs, amd AMR gene detection.
+			Bacterial metagenome analysis pipeline for assembly,
+			taxonomic classification of MAGs, and AMR gene detection.
 
 			=======Author=======
 			James Osei-Mensa
@@ -20,17 +19,18 @@ workflow {
 		"""
 	)
 
-	fastq_ch = channel.fromPath("${params.inputdir}/*", type: 'dir', checkIfExists: true)
-		.map { folder ->
-			def sample_id = folder.name
-			return [sample_id, folder]
+	def fastq_ch = Channel
+		.fromPath("${params.inputdir}/*", type: 'dir', checkIfExists: true)
+		.map { folder -> tuple(folder.name, folder) }
+		.ifEmpty {
+			error "No sample directories found in input directory: ${params.inputdir}"
 		}
 
 	taxa_assign_assembly(
 		fastq_ch,
 		params.base_quality,
 		params.read_length,
-		params.hosts,
+		params.hosts
 	)
 
 	create_contigs_catalogue(taxa_assign_assembly.out.contigs_file.collect())
@@ -41,8 +41,7 @@ workflow {
 	)
 
 	all_bracken = taxa_assign_assembly.out.bracken_file
-		.map { bracken -> bracken[1] }
-		.collect()
+		.collect { bracken -> bracken[1] }
 
 	bin_classify(
 		all_bracken,
