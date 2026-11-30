@@ -6,8 +6,6 @@ process BRACKEN_ABUNDANCE {
 
     input:
     tuple val(sample_id), path(kraken_report)
-    // 'Taxonomic assignment reportt from Kraken2'
-    path KRAKEN2DB
 
     output:
     tuple val(sample_id), path("${sample_id}.breport"), emit: bracken_report
