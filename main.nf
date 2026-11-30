@@ -31,7 +31,6 @@ workflow {
 		params.base_quality,
 		params.read_length,
 		params.hosts,
-		params.KRAKEN2DB,
 	)
 
 	create_contigs_catalogue(taxa_assign_assembly.out.contigs_file.collect())
