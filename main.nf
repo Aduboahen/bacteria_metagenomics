@@ -19,7 +19,7 @@ workflow {
 		"""
 	)
 
-	def fastq_ch = Channel
+	def fastq_ch = channel
 		.fromPath("${params.inputdir}/*", type: 'dir', checkIfExists: true)
 		.map { folder -> tuple(folder.name, folder) }
 		.ifEmpty {
