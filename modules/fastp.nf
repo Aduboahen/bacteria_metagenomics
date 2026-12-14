@@ -1,6 +1,6 @@
 process FASTPLONG_CLEAN_READS {
     tag "${sample_id}"
-    publishDir "${params.outdir}/QC/fastp", mode: 'copy'
+    publishDir "${params.outdir}/QC/fastp", mode: 'copy', pattern: '*.json', '*.html'
     publishDir "${params.outdir}/fastq/fastq", mode: 'copy', pattern: '*.fastq.gz'
 
     input:
