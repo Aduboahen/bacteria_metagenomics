@@ -10,14 +10,14 @@ process MINIMAP2_REMOVE_HOST_READS {
     path hosts
 
     output:
-    tuple val(sample_id), path("${sample_id}_cleaned.fastq.gz")
+    tuple val(sample_id), path("${sample_id}_host_depleted.fastq.gz")
 
     script:
     """
    			minimap2 -ax map-ont -t ${task.cpus} ${hosts} ${read} | \
    			samtools sort | \
    			samtools view -f 4 | \
-   			samtools fastq - > ${sample_id}_cleaned.fastq
+   			samtools fastq - > ${sample_id}_host_depleted.fastq
 
    			gzip ${sample_id}_cleaned.fastq
    		"""
