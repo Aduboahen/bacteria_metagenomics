@@ -1,8 +1,8 @@
 process BRACKEN_ABUNDANCE {
     tag "${sample_id}"
     // run bracken on kraken2 report to determine abundance of taxa in metagenome
-    publishDir "${params.outdir}/${params.run_date}/bracken/abundance", mode: 'copy', pattern: "*.bracken"
-    publishDir "${params.outdir}/${params.run_date}/bracken/report", mode: 'copy', pattern: "*.breport"
+    publishDir "${params.outdir}/bracken/abundance", mode: 'copy', pattern: "*.bracken"
+    publishDir "${params.outdir}/bracken/report", mode: 'copy', pattern: "*.breport"
 
     input:
     tuple val(sample_id), path(kraken_report)

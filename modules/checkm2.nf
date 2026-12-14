@@ -2,7 +2,7 @@ process CHECKM2_BIN_QC {
     // run checkm2 on binned assemblies to
     // determine quality of bins present in metagenome
     label "checkm2"
-    publishDir "${params.outdir}/${params.run_date}/QC/", mode: 'copy'
+    publishDir "${params.outdir}/QC/", mode: 'copy'
 
     input:
     path bin_dir
@@ -16,6 +16,6 @@ process CHECKM2_BIN_QC {
    		--database_path ${params.CHECKMDB} \
    		--allmodels --threads ${task.cpus} --force
 
-   		# dRep dereplicate ${params.outdir}/${params.run_date}/drep -g ${bin_dir} -p ${task.cpus}
+   		# dRep dereplicate ${params.outdir}/drep -g ${bin_dir} -p ${task.cpus}
    		"""
 }

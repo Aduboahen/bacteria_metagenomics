@@ -1,7 +1,7 @@
 process FASTPLONG_CLEAN_READS {
     tag "${sample_id}"
-    publishDir "${params.outdir}/${params.run_date}/QC/fastp", mode: 'copy'
-    publishDir "${params.outdir}/${params.run_date}/fastq/fastq", mode: 'copy', pattern: '*.fastq.gz'
+    publishDir "${params.outdir}/QC/fastp", mode: 'copy'
+    publishDir "${params.outdir}/fastq/fastq", mode: 'copy', pattern: '*.fastq.gz'
 
     input:
     tuple val(sample_id), path(read) // 'Input read file (fastq)'
