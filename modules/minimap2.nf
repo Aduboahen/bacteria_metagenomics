@@ -19,7 +19,7 @@ process MINIMAP2_REMOVE_HOST_READS {
    			samtools view -f 4 | \
    			samtools fastq - > ${sample_id}_host_depleted.fastq
 
-   			gzip ${sample_id}_cleaned.fastq
+   			gzip ${sample_id}_host_depleted.fastq
    		"""
 }
 
