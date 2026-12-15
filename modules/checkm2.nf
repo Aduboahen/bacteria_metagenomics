@@ -1,3 +1,5 @@
+params.CHECKMDB = "${params.dbdir}/CheckM2_database/uniref100.KO.1.dmnd"
+
 process CHECKM2_BIN_QC {
     // run checkm2 on binned assemblies to
     // determine quality of bins present in metagenome
