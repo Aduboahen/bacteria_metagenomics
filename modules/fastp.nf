@@ -4,9 +4,9 @@ process FASTPLONG_CLEAN_READS {
     publishDir "${params.outdir}/fastq/fastp", mode: 'copy', pattern: '*.fastq.gz'
 
     input:
-    tuple val(sample_id), path(read) // 'Input read file (fastq)'
-    val phred_qual // 'Base quality threshold for filtering'
-    val read_len // 'Minimum read length for filtering'
+    tuple val(sample_id), path(read)
+    val phred_qual
+    val read_len
 
     output:
     tuple val(sample_id), path("${sample_id}_cleaned.fastq.gz"), emit: read
