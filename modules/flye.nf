@@ -1,7 +1,7 @@
 process FLYE_ASSEMBLE {
     // asseble genomes with flye
     tag "${sample_id}"
-    publishDir "${outputDir}/assembly", mode: 'copy', pattern: "*"
+    publishDir "${workflow.outputDir}/assembly", mode: 'copy', pattern: "*"
 
     input:
     tuple val(sample_id), path(read)

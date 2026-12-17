@@ -1,7 +1,7 @@
 process KRONA_VISUALISE {
     // visualise abundance
     tag "${sample_id}"
-    publishDir "${outputDir}/krona", mode: 'copy', pattern: "*"
+    publishDir "${workflow.outputDir}/krona", mode: 'copy', pattern: "*"
 
     input:
     tuple val(sample_id), path(bracken_report)

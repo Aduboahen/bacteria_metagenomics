@@ -1,10 +1,10 @@
 process KRAKEN2_ASSIGN_TAXA {
     // assign taxa in raw reads
     tag "${sample_id}"
-    publishDir "${outputDir}/kraken/abundance", mode: 'copy', pattern: "*kraken2"
-    publishDir "${outputDir}/kraken/report", mode: 'copy', pattern: "*.k2report"
-    publishDir "${outputDir}/kraken/classified", mode: 'copy', pattern: "*_classified.fastq"
-    publishDir "${outputDir}/kraken/unclassified", mode: 'copy', pattern: "*_unclassified.fastq"
+    publishDir "${workflow.outputDir}/kraken/abundance", mode: 'copy', pattern: "*kraken2"
+    publishDir "${workflow.outputDir}/kraken/report", mode: 'copy', pattern: "*.k2report"
+    publishDir "${workflow.outputDir}/kraken/classified", mode: 'copy', pattern: "*_classified.fastq"
+    publishDir "${workflow.outputDir}/kraken/unclassified", mode: 'copy', pattern: "*_unclassified.fastq"
 
     input:
     tuple val(sample_id), path(read)

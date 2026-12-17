@@ -1,6 +1,6 @@
 process VAMB_BINNING {
     label "vamb"
-    publishDir "${outputDir}", mode: 'copy'
+    publishDir "${workflow.outputDir}", mode: 'copy'
 
     input:
     path contigs_catalogue
@@ -22,7 +22,7 @@ process VAMB_BINNING {
 
 process VAMB_CONCAT {
     label "vamb"
-    publishDir "${outputDir}/contigs", mode: 'copy', pattern: "*"
+    publishDir "${workflow.outputDir}/contigs", mode: 'copy', pattern: "*"
 
     input:
     path contigs_files // 'Path to saamebled contigs files for all samples'

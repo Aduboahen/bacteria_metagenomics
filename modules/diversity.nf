@@ -2,7 +2,7 @@ process ALPHA_DIVERSITY {
     // calculate alpha diversity from bracken files
     tag "${sample_id}"
     label "diversity"
-    publishDir "${outputDir}/diversity", mode: 'copy'
+    publishDir "${workflow.outputDir}/diversity", mode: 'copy', pattern: "*.alpha"
 
     input:
     tuple val(sample_id), path(bracken_file)
@@ -20,7 +20,7 @@ process ALPHA_DIVERSITY {
 process BETA_DIVERSITY {
     // calculate beta diversity from bracken files
     label "diversity"
-    publishDir "${outputDir}/diversity", mode: 'copy'
+    publishDir "${workflow.outputDir}/diversity", mode: 'copy'
 
     input:
     path bracken_files
