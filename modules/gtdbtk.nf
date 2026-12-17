@@ -1,7 +1,7 @@
 process GTDB_CLASSIFY {
     // classify assembled genomes
 
-    publishDir "${params.outdir}/classification", mode: 'copy'
+    publishDir "${outputDir}/classification", mode: 'copy'
 
     input:
     path bins // MAG bins from vamb

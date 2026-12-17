@@ -1,7 +1,7 @@
 process FASTCAT {
     // concat all fastq files for a sample into a single gzipped fastq file
     tag "${sample_id}"
-    publishDir "${params.outdir}/fastq/concat", mode: 'copy'
+    publishDir "${outputDir}/fastq/concat", mode: 'copy'
 
     input:
     tuple val(sample_id), path(fastq_dir)

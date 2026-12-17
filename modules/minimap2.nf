@@ -2,7 +2,7 @@ process MINIMAP2_REMOVE_HOST_READS {
     // remove host reads
     tag "${sample_id}"
     label "mapping"
-    publishDir "${params.outdir}/fastq/host_depleted", mode: 'copy', pattern: "*.fastq.gz"
+    publishDir "${outputDir}/fastq/host_depleted", mode: 'copy', pattern: "*.fastq.gz"
 
     input:
     tuple val(sample_id), path(read)
@@ -28,10 +28,10 @@ process MINIMAP2_MAP_CATALOGUE {
     // map host depleted reads to mag catalogue
     tag "${sample_id}"
     label "mapping"
-    publishDir "${params.outdir}/bams", mode: 'copy', pattern: "*.bam"
-    publishDir "${params.outdir}/bams", mode: 'copy', pattern: "*.stats"
-    publishDir "${params.outdir}/bams", mode: 'copy', pattern: "*.idxstats"
-    publishDir "${params.outdir}/bams", mode: 'copy', pattern: "*.bai"
+    publishDir "${outputDir}/bams", mode: 'copy', pattern: "*.bam"
+    publishDir "${outputDir}/bams", mode: 'copy', pattern: "*.stats"
+    publishDir "${outputDir}/bams", mode: 'copy', pattern: "*.idxstats"
+    publishDir "${outputDir}/bams", mode: 'copy', pattern: "*.bai"
 
     input:
     path contigs_catalogue
