@@ -1,3 +1,4 @@
+params.skani_db = "${params.dbdir}/skani_db"
 process GTDB_CLASSIFY {
     // classify assembled genomes
 
@@ -11,6 +12,6 @@ process GTDB_CLASSIFY {
 
     script:
     """
-  		gtdbtk classify_wf --genome_dir ${bins} --out_dir gtdb --cpus ${task.cpus} --pplacer_cpus 1 --tmpdir ${task.workDir}
+  		gtdbtk classify_wf --genome_dir ${bins} --out_dir gtdb --cpus ${task.cpus} --pplacer_cpus 1 --tmpdir ${task.workDir} --skani_sketch_dir ${params.skani_db}
   		"""
 }
