@@ -1,4 +1,4 @@
-process ABRICATE_CONTIGS {
+process ABRICATE_RAW_READS {
     // run abricate on raw assembled contigs to
     // determine resistance genes present in metagenome
 
@@ -6,14 +6,14 @@ process ABRICATE_CONTIGS {
     publishDir "${workflow.outputDir}/resistance", mode: 'copy', pattern: '*.csv'
 
     input:
-    path contigs_files
+    path raw_fastq
 
     output:
     path "raw_assembly_resistance_genes.csv"
 
     script:
     """
-        abricate --threads ${task.cpus} --csv --quiet ${contigs_files} > raw_assembly_resistance_genes.csv
+        abricate --threads ${task.cpus} --csv --quiet ${raw_fastq} > raw_assembly_resistance_genes.csv
         ${params.format_abricate} --abricate raw_assembly_resistance_genes.csv
         """
 }
