@@ -1,12 +1,12 @@
 process ABRICATE_RAW_READS {
-    // run abricate on raw assembled contigs to
+    // run abricate on raw reads to
     // determine resistance genes present in metagenome
-
+    tag "${sample_id}"
     label 'abricate'
     publishDir "${workflow.outputDir}/resistance", mode: 'copy', pattern: '*.csv'
 
     input:
-    path raw_fastq
+    tuple val(sample_id), path(raw_fastq)
 
     output:
     path "raw_assembly_resistance_genes.csv"
