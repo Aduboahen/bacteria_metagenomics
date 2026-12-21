@@ -13,7 +13,7 @@ process QUAST_EVALUATE {
     script:
     """
     quast.py \\
-        --output-dir "${sample_id}_quast" \\
+        --output-dir "${sample_id}" \\
         --threads ${task.cpus} \\
         --min-contig 0 \\
         "${assembly}"
