@@ -1,20 +1,19 @@
 process ABRICATE_RAW_READS {
     // run abricate on raw reads to
     // determine resistance genes present in metagenome
-    tag "${sample_id}"
     label 'abricate'
     publishDir "${workflow.outputDir}/resistance", mode: 'copy', pattern: '*.csv'
 
     input:
-    tuple val(sample_id), path(raw_fastq)
+    path(raw_fastq)
 
     output:
-    path "raw_assembly_resistance_genes.csv"
+    path "raw_reads_resistance_genes.csv"
 
     script:
     """
-        abricate --threads ${task.cpus} --csv --quiet ${raw_fastq} > raw_assembly_resistance_genes.csv
-        ${params.format_abricate} --abricate raw_assembly_resistance_genes.csv
+        abricate --threads ${task.cpus} --csv --quiet ${raw_fastq} > raw_reads_resistance_genes.csv
+        ${params.format_abricate} --abricate raw_reads_resistance_genes.csv
         """
 }
 
