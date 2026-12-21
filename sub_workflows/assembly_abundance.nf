@@ -32,7 +32,11 @@ workflow taxa_assign_assembly {
 	KRONA_VISUALISE(BRACKEN_ABUNDANCE.out.bracken_report)
 	ALPHA_DIVERSITY(BRACKEN_ABUNDANCE.out.bracken_file)
 	FLYE_ASSEMBLE(MINIMAP2_REMOVE_HOST_READS.out)
-	QUAST_EVALUATE(FLYE_ASSEMBLE.out.contigs_file)
+	QUAST_EVALUATE(
+		FLYE_ASSEMBLE.out.contigs_file.map { assembly ->
+			tuple(assembly.baseName.replace('.assembly', ''), assembly)
+		}
+	)
 
 
 	emit:
