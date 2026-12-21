@@ -10,6 +10,7 @@ dependencies:
   - kraken2
   - bracken
   - minimap2
+  - samtools
   - krona
   - quast
   - abricate
