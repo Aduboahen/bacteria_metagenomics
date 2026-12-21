@@ -21,6 +21,7 @@ process KRAKEN2_ASSIGN_TAXA {
    			--classified-out ${sample_id}_classified.fastq \
    			--unclassified-out ${sample_id}_unclassified.fastq \
    			--output ${sample_id}.kraken2 --report-minimizer-data --use-names \
+            --confidence ${params.kraken_confidence} \
    			--threads ${task.cpus} --memory-mapping ${read}
    		"""
 }
