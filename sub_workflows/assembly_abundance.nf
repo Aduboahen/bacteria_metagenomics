@@ -24,7 +24,7 @@ workflow taxa_assign_assembly {
 
 	main:
 	FASTCAT(fastq_ch)
-  ABRICATE_RAW_READS(FASTCAT.out)
+  ABRICATE_RAW_READS(FASTCAT.out[1].collect())
 	FASTPLONG_CLEAN_READS(FASTCAT	.out, base_quality, read_length)
 	MINIMAP2_REMOVE_HOST_READS(FASTPLONG_CLEAN_READS.out.read, hosts)
 	KRAKEN2_ASSIGN_TAXA(MINIMAP2_REMOVE_HOST_READS.out)
