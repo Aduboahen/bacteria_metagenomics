@@ -8,6 +8,7 @@ dependencies:
   - fastcat
   - fastplong
   - kraken2
+  - krakentools
   - bracken
   - minimap2
   - samtools
