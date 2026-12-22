@@ -13,5 +13,5 @@ dependencies:
   - minimap2
   - samtools
   - krona
-  - quast
   - abricate
+  - ncbi-amrfinderplus
