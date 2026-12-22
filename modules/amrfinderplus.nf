@@ -14,7 +14,7 @@ process AMRFINDERPLUS_MAGS {
     """
     amrfinder \\
         --nucleotide "${genome}" \\
-        --database "${params.amr_db}" \\
+        --database "${params.AMRDB}" \\
         --output "${bin_id}_amrfinderplus.tsv" \\
         --threads ${task.cpus}
     """
@@ -36,7 +36,7 @@ process AMRFINDERPLUS_CONTIGS {
     """
     amrfinder \\
         --nucleotide "${contigs}" \\
-        --database "${params.amr_db}" \\
+        --database "${params.AMRDB}" \\
         --output "${sample_id}_amrfinderplus_contigs.tsv" \\
         --threads ${task.cpus}
     """
