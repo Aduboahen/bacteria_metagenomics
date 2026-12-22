@@ -11,7 +11,9 @@ include { FLYE_ASSEMBLE } from '../modules/flye'
 include { BRACKEN_ABUNDANCE } from '../modules/bracken'
 include { KRONA_VISUALISE } from '../modules/krona'
 include { ALPHA_DIVERSITY } from '../modules/diversity'
-include { QUAST_EVALUATE } from '../modules/quast.nf'
+include { METAQUAST_EVALUATE } from '../modules/quast'
+include { AGB_VISUALISE } from '../modules/agb'
+include { AMRFINDERPLUS_CONTIGS } from '../modules/amrfinderplus'
 include { ABRICATE_CONTIGS } from '../modules/abricate'
 
 
@@ -31,12 +33,22 @@ workflow taxa_assign_assembly {
 	KRONA_VISUALISE(BRACKEN_ABUNDANCE.out.bracken_report)
 	ALPHA_DIVERSITY(BRACKEN_ABUNDANCE.out.bracken_file)
 	FLYE_ASSEMBLE(MINIMAP2_REMOVE_HOST_READS.out)
-	ABRICATE_CONTIGS(FLYE_ASSEMBLE.out.contigs_file.collect())
-	QUAST_EVALUATE(
-		FLYE_ASSEMBLE.out.contigs_file.map { assembly ->
-			tuple(assembly.baseName.replace('.assembly', ''), assembly)
+	AGB_VISUALISE(
+		FLYE_ASSEMBLE.out.output_dir.map { assembly_dir ->
+			tuple(assembly_dir.baseName, assembly_dir)
 		}
 	)
+	METAQUAST_EVALUATE(FLYE_ASSEMBLE.out.contigs_file.collect())
+	if (params.amr_tool in ['amrfinderplus', 'both']) {
+		AMRFINDERPLUS_CONTIGS(
+			FLYE_ASSEMBLE.out.contigs_file.map { assembly ->
+				tuple(assembly.baseName.replace('.assembly', ''), assembly)
+			}
+		)
+	}
+	if (params.amr_tool in ['abricate', 'both']) {
+		ABRICATE_CONTIGS(FLYE_ASSEMBLE.out.contigs_file.collect())
+	}
 
 
 	emit:
