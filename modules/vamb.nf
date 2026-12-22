@@ -28,12 +28,12 @@ process VAMB_CONCAT {
     path contigs_files // 'Path to saamebled contigs files for all samples'
 
     output:
-    path "contigs_catalogue.fna", emit: contigs_catalogue // 'Concatenated contigs in FASTA format'
+    path "contigs_catalogue.fna.gz", emit: contigs_catalogue // 'Concatenated contigs in FASTA format'
     path "contigs_catalogue.mmi" // contigs catalogue index file
 
     script:
     """
- 			python ${params.vamb_concat} contigs_catalogue.fna ${contigs_files}
+ 			python ${params.vamb_concat} contigs_catalogue.fna.gz ${contigs_files}
 
   			minimap2 -d contigs_catalogue.mmi contigs_catalogue.fna
   		"""
