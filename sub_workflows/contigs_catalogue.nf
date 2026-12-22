@@ -13,7 +13,7 @@ workflow create_contigs_catalogue {
 
 	main:
 	VAMB_CONCAT(contigs_files)
-	MINIMAP2_MAP_CATALOGUE(VAMB_CONCAT(contigs_files).out.contigs_catalogue, host_dep_reads)
+	MINIMAP2_MAP_CATALOGUE(VAMB_CONCAT.out.contigs_catalogue, host_dep_reads)
 
 	emit:
 	contigs_catalogue = VAMB_CONCAT.out.contigs_catalogue
