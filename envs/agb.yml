@@ -1,0 +1,8 @@
+name: agb
+channels:
+  - almiheenko
+  - bioconda
+  - conda-forge
+dependencies:
+  - agb
+  - python=3.6
