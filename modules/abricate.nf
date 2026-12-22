@@ -2,7 +2,7 @@ process ABRICATE_CONTIGS {
     // run abricate on raw assembled contigs to
     // determine resistance genes present in metagenome
     label 'abricate'
-    publishDir "${workflow.outputDir}/resistance", mode: 'copy', pattern: '*.csv'
+    publishDir "${workflow.outputDir}/resistance/abricate", mode: 'copy', pattern: '*.csv'
 
     input:
     path contigs_files
